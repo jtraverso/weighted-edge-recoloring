@@ -12,21 +12,45 @@ project:
     Lean formalization of Theorem 9 of the author's preprint "Weighted edge
     recoloring and 1-factorization across a cut" (Preprint 1.0). The comparison
     selects the hybrid factorization theorem alone. Theorem 9 (factorization_from_weighted_nibble): for every real δ with
-    0 < δ < 1 there is a threshold Δ₀ such that the following holds. Take a
-    bipartite cut A, B of a finite host with crossing multiplicities cap(a,b)
-    split as leftCap + rightCap + ordinaryCap ≤ cap, internal loopless edges
-    T with a seed palette I, and an integer D ≥ |I| such that every vertex of
-    A and B has total degree exactly D, and every vertex x has exactly one
-    seed edge of colour i when x lies outside the free set U i (resp. W i)
-    and none otherwise. Assume weighted row reserves on both sides (positive
-    column bound, nonnegative charges, weights at most charge times the left
-    or right capacity, column sums at most the bound, and row sums over each
-    free set at least bound + (|I| - 1) times the charge), that the ordinary
-    copies outside the exceptional sets X, Y embed in an ordinary
-    bipartite graph R on A₀, B₀ whose capacity is bounded by ordinaryCap, and
-    condition (P): for every family of exceptional matchings spending at most
-    leftCap + rightCap per pair, the remaining free sets carry a hybrid
-    certificate. The certificate requires Δ ≥ Δ₀, 0 ≤ η < 1, R d-regular
+    0 < δ < 1 there is a threshold Δ₀ such that the following holds
+    (WeightedPaper.Repair.WeightedNibbleAt in the Challenge gives the
+    precise hypotheses). The host has sides A, B (finite types) and two
+    kinds of edges. The precoloured edges form a finite type T with
+    endpoint maps l, r into A ⊕ B and seed colours in a palette I; they are
+    loopless (l e ≠ r e) and may lie inside A, inside B, or cross the cut.
+    The remaining crossing edges are the uncoloured copies counted by
+    cap : A → B → ℕ (cap(a,b) copies of ab, in addition to any edge of T
+    joining a and b), and leftCap + rightCap + ordinaryCap ≤ cap pointwise.
+    For an integer D ≥ |I|, every vertex has exactly D incident edges of T
+    and copies counted by cap together, and for each colour i a vertex of A
+    (resp. B) has exactly one seed edge of colour i if it lies outside the
+    free set U i (resp. W i) and none otherwise. The exceptional sets are
+    X ⊆ A and Y ⊆ B. Embeddings jA : A₀ ↪ A and jB : B₀ ↪ B (A₀ nonempty)
+    cover all nonexceptional vertices (every x ∉ X is in the range of jA,
+    every y ∉ Y in the range of jB). An ordinary graph R on A₀ × B₀ and
+    ordinary copies E with endpoint maps a : E → A₀, b : E → B₀ satisfy,
+    for all x, y: the number of copies e in E with a e = x and b e = y,
+    plus one if R x y holds, is at most ordinaryCap(jA x, jB y). Weighted
+    row reserves (WeightedPaper.RowReserves) hold on both sides, for
+    leftCap from X towards B \ Y and for rightCap (transposed) from Y towards
+    A \ X: a bound > 0, charges ≥ 0 on the exceptional vertices, weights
+    with 0 ≤ weight(x,y) ≤ charge(x)·cap'(x,y) at every exceptional x and
+    nonexceptional y (cap' the corresponding capacity), for each
+    nonexceptional column a sum over the exceptional rows of at most the
+    bound, and for every colour i and
+    exceptional x ∈ U i ∩ X (resp. y ∈ W i ∩ Y) a row sum over the
+    nonexceptional part W i \ Y (resp. U i \ X) of at least
+    bound + (|I| - 1)·charge (natural subtraction). Condition (P): for every
+    family P : I → Finset (A × B) such that each pair (x,y) lies in at most
+    leftCap(x,y) + rightCap(x,y) of the P i, and such that for each colour i
+    there are two injective matchings f : U i ∩ X ↪ W i \ Y and
+    g : W i ∩ Y ↪ U i \ X with P i equal to the pairs of f together with
+    the transposed pairs of g, there is a hybrid certificate
+    (WeightedPaper.Repair.HybridCertificate) for the remaining free sets,
+    i.e. the jA- and jB-preimages of U i minus the first coordinates of P i
+    and of W i minus the second coordinates of P i. The certificate selects
+    pairs (i, e) whose endpoints a e and b e lie in the remaining free sets
+    for colour i, and requires Δ ≥ Δ₀, 0 ≤ η < 1, R d-regular
     with d > 0 and |A₀| = |B₀|, equal free-set sizes, nibble degrees at most
     Δ, codegrees at most Δ^(1-δ), at most exp(Δ^((δ/450)^2)) triples and
     tests, demands at least (1-η)Δ, a spectral bound 0 ≤ σ ≤ 1 on the
@@ -36,9 +60,12 @@ project:
     (2h+1)·6(2t + (2h-1)|I|ρ)/d + 2h·6·2h·ρ ≤ 4/27, where
     err_z = max((η + Δ^(-δ/450))z, 3Δ^δ/(1-η)), t = err_|I| and
     ρ = β + err_d/d. The conclusion is a proper D-edge-colouring of the
-    whole host (a 1-factorization) that extends the seed colouring through
-    an injective renaming of I into D colours. The compared theorem carries
-    no further hypotheses. As an auxiliary corollary that is not part of the
+    whole host, i.e. of the edges of T together with the copies counted by
+    cap (a 1-factorization), that extends the seed colouring through an
+    injective renaming of I into D colours. The compared theorem has no
+    hypotheses beyond those of WeightedNibbleAt listed above. The weighted
+    Hall reserve argument follows the reserve method of the author's
+    Overfull Criteria entry (PALOMAR-2026-11-08-000004). As an auxiliary corollary that is not part of the
     compared statement, the package also proves the sparse-grid growth
     estimates of Corollary 10 (WeightedPaper.Repair.Grid.sparse_grid_growth
     in GridGrowth: for every integer b > 0, b(2q-1) = Θ(√(b q²)) and
@@ -75,6 +102,9 @@ related_formalizations:
   - id: "PALOMAR-2026-10-17-000004"
     relationship: builds-on
     note: "Lake dependency jtraverso/pseudorandom-hypergraph-matchings @ 3957f3c (through the nibble entry): hypergraph degree and codegree definitions."
+  - id: "PALOMAR-2026-11-08-000004"
+    relationship: related
+    note: "The author's Overfull Criteria entry. Not a Lake dependency and no code is imported: the weighted Hall reserves of this development (WeightedPaper.RowReserves, WeightedPaper/Hall.lean, WeightedPaper/ScaledHall.lean, WeightedPaper/CrossingReserves.lean) are proved here and follow the weighted Hall reserve method of that entry."
 
 status:
   scope: >-
