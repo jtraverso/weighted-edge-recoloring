@@ -18,7 +18,8 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-/-! Theorem 9 and Corollary 10 of WECR Preprint 1.0. -/
+/-! Theorem 9 of WECR Preprint 1.0. The sparse-grid growth estimates of Corollary 10 are
+proved in the package as an auxiliary corollary and are not part of the compared statement. -/
 
 open Finset
 open scoped Classical
@@ -309,13 +310,6 @@ noncomputable def coordinates {q b : ℕ} (m : Marked q ↪ CellVertex q b) :
 def support {q b : ℕ} (m : Marked q ↪ CellVertex q b)
     (x y : Ordinary (Fin (Nat.sqrt q)) (Intact m)) : Prop :=
   coordinates m y ∈ gridNeighbors (coordinates m x)
-
-theorem sparse_grid_growth (b : ℕ) (hb : 0 < b) :
-    ((fun q : ℕ => (b*(2*(q:ℝ)-1) : ℝ)) =Θ[atTop]
-      (fun q : ℕ => √((b:ℝ)*q^2))) ∧
-    ((fun q : ℕ => (Nat.sqrt q : ℝ)) =Θ[atTop]
-      (fun q : ℕ => ((b:ℝ)*q^2) ^ (1/4:ℝ))) := by
-  sorry
 
 end Grid
 

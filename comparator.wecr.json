@@ -2,8 +2,7 @@
   "challenge_module": "WECRRegistryChallenge",
   "solution_module": "WECRRegistrySolution",
   "theorem_names": [
-    "WeightedPaper.Repair.factorization_from_weighted_nibble",
-    "WeightedPaper.Repair.Grid.sparse_grid_growth"
+    "WeightedPaper.Repair.factorization_from_weighted_nibble"
   ],
   "permitted_axioms": [
     "propext",

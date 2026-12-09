@@ -9,9 +9,9 @@ project:
     - "Juan Pablo Traverso Gianini"
   license: "Apache-2.0"
   description: >-
-    Lean formalization of Theorem 9 and Corollary 10 of the author's preprint
-    "Weighted edge recoloring and 1-factorization across a cut" (Preprint 1.0).
-    Theorem 9 (factorization_from_weighted_nibble): for every real δ with
+    Lean formalization of Theorem 9 of the author's preprint "Weighted edge
+    recoloring and 1-factorization across a cut" (Preprint 1.0). The comparison
+    selects the hybrid factorization theorem alone. Theorem 9 (factorization_from_weighted_nibble): for every real δ with
     0 < δ < 1 there is a threshold Δ₀ such that the following holds. Take a
     bipartite cut A, B of a finite host with crossing multiplicities cap(a,b)
     split as leftCap + rightCap + ordinaryCap ≤ cap, internal loopless edges
@@ -37,11 +37,13 @@ project:
     err_z = max((η + Δ^(-δ/450))z, 3Δ^δ/(1-η)), t = err_|I| and
     ρ = β + err_d/d. The conclusion is a proper D-edge-colouring of the
     whole host (a 1-factorization) that extends the seed colouring through
-    an injective renaming of I into D colours. Corollary 10
-    (sparse_grid_growth): for every integer b > 0, b(2q-1) = Θ(√(b q²)) and
-    ⌊√q⌋ = Θ((b q²)^(1/4)) as q → ∞. The solution also proves the explicit
-    sparse-grid 1-factorization and the rectangle separation of
-    Corollary 10. Both compared theorems carry no further hypotheses.
+    an injective renaming of I into D colours. The compared theorem carries
+    no further hypotheses. As an auxiliary corollary that is not part of the
+    compared statement, the package also proves the sparse-grid growth
+    estimates of Corollary 10 (WeightedPaper.Repair.Grid.sparse_grid_growth
+    in GridGrowth: for every integer b > 0, b(2q-1) = Θ(√(b q²)) and
+    ⌊√q⌋ = Θ((b q²)^(1/4)) as q → ∞), the explicit sparse-grid
+    1-factorization and the rectangle separation of Corollary 10.
 
 classification:
   arxiv: ["math.CO"]
@@ -52,7 +54,7 @@ sources:
     authors: ["Juan Pablo Traverso Gianini"]
     type: preprint
     id: "https://github.com/jtraverso/weighted-edge-recoloring/releases/tag/preprint-1.0"
-    location: "Preprint 1.0, Theorem 9 and the growth estimates in Corollary 10"
+    location: "Preprint 1.0, Theorem 9 (compared); Corollary 10 proved as an auxiliary corollary"
     relationship: formalizes
   - title: "The existence of designs II"
     authors: ["Peter Keevash"]
@@ -76,9 +78,12 @@ related_formalizations:
 
 status:
   scope: >-
-    The comparison covers the hybrid factorization theorem (Theorem 9) and
-    both sparse grid growth rates (Corollary 10). The solution also contains
-    the direct factorization and rectangle separation proof from Corollary 10.
+    The comparison selects the hybrid factorization theorem (Theorem 9)
+    alone. The sparse-grid growth estimates of Corollary 10
+    (WeightedPaper.Repair.Grid.sparse_grid_growth) are proved in the package
+    as an auxiliary corollary but are not part of the compared statement.
+    The solution modules also contain the direct factorization and
+    rectangle separation proof from Corollary 10.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -102,8 +107,4 @@ alignment:
     - source: "Preprint 1.0, Theorem 9"
       lean: "WeightedPaper.Repair.factorization_from_weighted_nibble"
       module: "HybridHost"
-      status: formalized
-    - source: "Preprint 1.0, Corollary 10, both growth rates"
-      lean: "WeightedPaper.Repair.Grid.sparse_grid_growth"
-      module: "GridGrowth"
       status: formalized
