@@ -1,5 +1,3 @@
 # Local verification
 
-The build log records the Lean 4.35.0-rc3 solution and challenge. The axiom logs cover the solution theorems and the challenge definitions. The physical grid theorem is included in the solution audit.
-
-Comparator used the exports of both selected statements and the primitive constants required by the toolchain. Linux user namespaces were unavailable in the verification environment, so the local check ran without Comparator's nested sandbox. Palomar runs its own comparison in the registry preflight.
+`build.txt` lists every module compiled locally with Lean 4.35.0-rc3 against Mathlib c55e6e7, including the modules of the pinned dependencies. The axiom logs cover the solution theorems (`CheckSolution.lean.txt`) and the challenge definitions (`CheckChallenge.lean.txt`). `statement-comparison.txt` records the comparison of the challenge and solution statements. Palomar runs its own Comparator and kernel checks in the registry preflight.

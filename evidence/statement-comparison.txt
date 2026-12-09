@@ -1,0 +1,11 @@
+The compared declarations were printed with pp.all from WECRRegistryChallenge and from
+WECRRegistrySolution:
+
+  WeightedPaper.Repair.factorization_from_weighted_nibble
+  WeightedPaper.Repair.Grid.sparse_grid_growth
+  WeightedPaper.Repair.WeightedNibbleAt
+  WeightedPaper.Repair.HybridCertificate
+  WeightedPaper.RowReserves
+
+The two outputs are identical except for the axiom lists: the challenge statements use
+sorryAx, and the solution theorems depend only on propext, Classical.choice and Quot.sound.

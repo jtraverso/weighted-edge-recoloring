@@ -9,10 +9,39 @@ project:
     - "Juan Pablo Traverso Gianini"
   license: "Apache-2.0"
   description: >-
-    A verified 1-factorization criterion combining weighted Hall reserves,
-    a hypergraph nibble, and simultaneous spectral repair. A sparse grid
-    has an explicit 1-factorization and fails the rectangle condition for
-    every admissible internal palette on the same cut.
+    Lean formalization of Theorem 9 and Corollary 10 of the author's preprint
+    "Weighted edge recoloring and 1-factorization across a cut" (Preprint 1.0).
+    Theorem 9 (factorization_from_weighted_nibble): for every real δ with
+    0 < δ < 1 there is a threshold Δ₀ such that the following holds. Take a
+    bipartite cut A, B of a finite host with crossing multiplicities cap(a,b)
+    split as leftCap + rightCap + ordinaryCap ≤ cap, internal loopless edges
+    T with a seed palette I, and an integer D ≥ |I| such that every vertex of
+    A and B has total degree exactly D, and every vertex x has exactly one
+    seed edge of colour i when x lies outside the free set U i (resp. W i)
+    and none otherwise. Assume weighted row reserves on both sides (positive
+    column bound, nonnegative charges, weights at most charge times the left
+    or right capacity, column sums at most the bound, and row sums over each
+    free set at least bound + (|I| - 1) times the charge), that the ordinary
+    copies outside the exceptional sets X, Y embed in an ordinary
+    bipartite graph R on A₀, B₀ whose capacity is bounded by ordinaryCap, and
+    condition (P): for every family of exceptional matchings spending at most
+    leftCap + rightCap per pair, the remaining free sets carry a hybrid
+    certificate. The certificate requires Δ ≥ Δ₀, 0 ≤ η < 1, R d-regular
+    with d > 0 and |A₀| = |B₀|, equal free-set sizes, nibble degrees at most
+    Δ, codegrees at most Δ^(1-δ), at most exp(Δ^((δ/450)^2)) triples and
+    tests, demands at least (1-η)Δ, a spectral bound 0 ≤ σ ≤ 1 on the
+    normalized walk, missed degrees at most βd with β ≥ 0, a walk length
+    h > 0 with σ^h ≤ 1/(2|A₀|), and the two budget inequalities
+    3·2h·(β + err_d/d) ≤ 1/2 and
+    (2h+1)·6(2t + (2h-1)|I|ρ)/d + 2h·6·2h·ρ ≤ 4/27, where
+    err_z = max((η + Δ^(-δ/450))z, 3Δ^δ/(1-η)), t = err_|I| and
+    ρ = β + err_d/d. The conclusion is a proper D-edge-colouring of the
+    whole host (a 1-factorization) that extends the seed colouring through
+    an injective renaming of I into D colours. Corollary 10
+    (sparse_grid_growth): for every integer b > 0, b(2q-1) = Θ(√(b q²)) and
+    ⌊√q⌋ = Θ((b q²)^(1/4)) as q → ∞. The solution also proves the explicit
+    sparse-grid 1-factorization and the rectangle separation of
+    Corollary 10. Both compared theorems carry no further hypotheses.
 
 classification:
   arxiv: ["math.CO"]
@@ -21,7 +50,8 @@ classification:
 sources:
   - title: "Weighted edge recoloring and 1-factorization across a cut"
     authors: ["Juan Pablo Traverso Gianini"]
-    type: original-proof
+    type: preprint
+    id: "https://github.com/jtraverso/weighted-edge-recoloring/releases/tag/preprint-1.0"
     location: "Preprint 1.0, Theorem 9 and the growth estimates in Corollary 10"
     relationship: formalizes
   - title: "The existence of designs II"
@@ -30,11 +60,25 @@ sources:
     location: "Section 3.1, nibble estimate"
     relationship: background
 
+related_formalizations:
+  - id: "PALOMAR-2026-11-19-000022"
+    relationship: builds-on
+    note: "Lake dependency jtraverso/keevash-designs-ii-kahn @ e27207e: the nibble matching for [0,1]-valued tests."
+  - id: "PALOMAR-2026-10-20-000004"
+    relationship: builds-on
+    note: "Lake dependency jtraverso/lovasz-local-lemma @ 9d020fa: the Lovász Local Lemma used in the conflict selection."
+  - id: "PALOMAR-2026-10-18-000029"
+    relationship: builds-on
+    note: "Lake dependency jtraverso/galvin-dinitz @ 84dcda4: the multigraph Kőnig theorem (GalvinMultigraph.Local.Konig) used for the bipartite residue."
+  - id: "PALOMAR-2026-10-17-000004"
+    relationship: builds-on
+    note: "Lake dependency jtraverso/pseudorandom-hypergraph-matchings @ 3957f3c (through the nibble entry): hypergraph degree and codegree definitions."
+
 status:
   scope: >-
-    The comparison covers the hybrid factorization theorem and both sparse grid
-    growth rates. The solution also contains the direct factorization and rectangle
-    separation proof from Corollary 10.
+    The comparison covers the hybrid factorization theorem (Theorem 9) and
+    both sparse grid growth rates (Corollary 10). The solution also contains
+    the direct factorization and rectangle separation proof from Corollary 10.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -44,13 +88,13 @@ automation:
     - method: agent
       models: ["OpenAI GPT-6"]
       framework: "OpenAI Codex"
-      tool_setup: "Lean 4, Mathlib, Lake and local reproducibility checks under author direction."
+      tool_setup: "Lean 4.35.0-rc3, Mathlib, Lake and local reproducibility checks under author direction."
   notes: "See the preprint for disclosures and the source provenance for reused proofs."
 
 review:
   status: self-assessed
   reviewers: []
-  notes: "The solution proof modules and the challenge statements are separate."
+  notes: "The solution proof modules and the challenge statements are separate. The challenge repeats the degree and codegree definitions of the registered pseudorandom-hypergraph-matchings entry verbatim so that it imports only Mathlib."
 
 alignment:
   namespace: "WeightedPaper.Repair"

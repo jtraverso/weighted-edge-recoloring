@@ -17,6 +17,11 @@ name = "keevash_designs2_kahn"
 git = "https://github.com/jtraverso/keevash-designs-ii-kahn"
 rev = "e27207ee346c481e0cbfc9c236b941c64a8647e8"
 
+[[require]]
+name = "galvin_dinitz"
+git = "https://github.com/jtraverso/galvin-dinitz"
+rev = "84dcda4c2a760f2b52b7e813affe7e6968f8bfce"
+
 [[lean_lib]]
 name = "WECRRepair"
 roots = [
@@ -32,9 +37,6 @@ roots = [
   "EdgeMarginals",
   "ExceptionalHost",
   "ExceptionalPacking",
-  "GalvinMultigraph.Local.Base",
-  "GalvinMultigraph.Local.Konig",
-  "GalvinMultigraph.Local.Stable",
   "GridCompletion",
   "GridDegrees",
   "GridDetours",

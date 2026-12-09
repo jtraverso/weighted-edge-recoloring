@@ -145,6 +145,18 @@
    "inputRev": "e27207ee346c481e0cbfc9c236b941c64a8647e8",
    "inherited": false,
    "configFile": "lakefile.toml"
+  },
+  {
+   "url": "https://github.com/jtraverso/galvin-dinitz",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "84dcda4c2a760f2b52b7e813affe7e6968f8bfce",
+   "name": "galvin_dinitz",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "84dcda4c2a760f2b52b7e813affe7e6968f8bfce",
+   "inherited": false,
+   "configFile": "lakefile.toml"
   }
  ],
  "name": "wecr_repair",
